@@ -12,7 +12,9 @@ For treating a set of brain data, convert DCM to NIFTY.
 
 ```
 Example:
-brainOrig001.nii.gz  as first in a set of Brain MPRAG T1 datasets
+dcm2nii -i Y -d N -e N -o /TJ8/gdbrainNii /TJ8/gdbrain/brainOrig001
+creates: brainOrig001.nii.gz
+
 ```
 ### FLIRT Transpose Original Brain Data (brainOrig001) to MNI Space and Determine Transpose Matrix
 
