@@ -8,12 +8,14 @@ Atlas is in MNI space
 Cerebellum-MNIfnirt-maxprob-thr25.nii  Cerebellum-MNIfnirt-prob.nii
 ```
 ### Prepare Brain Data Set 
-For treating a set of brain data, convert DCM to NIFTY. 
+For treating a set of brain data, convert DCM to NIFTY and bet (remove skull).
 
 ```
 Example:
 dcm2nii -i Y -d N -e N -o /TJ8/gdbrainNii /TJ8/gdbrain/brainOrig001
-creates: brainOrig001.nii.gz
+after some renaming creates: brainOrig001.nii.gz
+
+fsl5.0-bet brainOrig001.nii.gz brainOrig001_brain  -B -f 0.3
 
 ```
 ### FLIRT Transpose Original Brain Data (brainOrig001) to MNI Space and Determine Transpose Matrix
@@ -35,3 +37,27 @@ flirt -in Cerebellum-MNIfnirt-maxprob-thr25.nii -ref brainOrig001.nii.gz -applyx
 ```
 ### Conclusion
 We now have a version of the CB Atlas in the same space as the Brain001's original dataset.  We can use specific labels in this transformed CB Atlas to mask Brain001 and determine the signal intensity of specific CB Anatomic structures including the Dentate Nucleus using simple image operations.
+
+## FNIRT 
+
+Continue based on FLIRT result to add in a warping with FNIRT
+
+### Determine Warping Transform
+```
+fsl5.0-fnirt -v --in=brainOriginal.nii.gz --aff=brainToMNI.mat --cout=brainWarpMNI --config=/usr/share/fsl/5.0/etc/flirtsch/T1_2_MNI152_2mm.cnf
+
+applywarp --ref=/usr/share/fsl/5.0/data/standard/MNI152_T1_2mm.nii.gz --in=brainOriginal.nii.gz --warp=brainWarpTranform.nii.gz --out=brainWarped.nii.gz
+
+```
+
+### Determine Inverse Transform
+
+```
+invwarp -v --ref=brainOriginal.nii.gz --warp=brainWarpMNI.nii.gz --out=MNIwarpBrain.nii.gz
+
+```
+### Apply Inverse Transform to CB Atlas 
+
+```
+applywarp --ref=brainOriginal.nii.gz --in=Cerebellum-MNIfnirt-prob.nii --warp=MNIwarpToBrain.nii.gz --out=cbAtlasProbWarped
+```
