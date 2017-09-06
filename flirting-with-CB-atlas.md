@@ -31,3 +31,5 @@ convert_xfm -inverse brain001toMNI.mat -omat MNItoBrain001.mat
 flirt -in Cerebellum-MNIfnirt-maxprob-thr25.nii -ref brainOrig001.nii.gz -applyxfm -init MNItoBrain001.mat -out cbAtlasInBrain001Space.nii.gz -interp nearestneighbour
 
 ```
+### Conclusion
+We now have a version of the CB Atlas in the same space as the Brain001's original dataset.  We can use specific labels in this transformed CB Atlas to mask Brain001 and determine the signal intensity of specific CB Anatomic structures including the Dentate Nucleus using simple image operations.
