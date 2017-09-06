@@ -1,4 +1,4 @@
-## Download CB Atlas
+### Download CB Atlas
 
 Atlas is in MNI space
 
@@ -7,18 +7,27 @@ Atlas is in MNI space
  ls Cerebellum-MNIfnirt-*
 Cerebellum-MNIfnirt-maxprob-thr25.nii  Cerebellum-MNIfnirt-prob.nii
 ```
-
-## Flirt superimpose Original brain data to MNI Space
-
-```
-flirt -in brainOrig.nii.gz -ref /usr/share/fsl/5.0/data/standard/MNI152_T1_1mm_brain.nii.gz  -omat brainToMNI.mat -out brainInMNI.nii.gz 
+### Prepare Brain Data Set 
+For treating a set of brain data, convert DCM to NIFTY. 
 
 ```
-## Use Resulting Matrix inverted to Move CB Atlas (in MNI Space) to Brain Space
+Example:
+brainOrig001.nii.gz  as first in a set of Brain MPRAG T1 datasets
+```
+### FLIRT Transpose Original Brain Data (brainOrig001) to MNI Space and Determine Transpose Matrix
 
 ```
-convert_xfm -omat MNItoBrain.mat -inverse brainToMNI.mat
+flirt -in brainOrig001.nii.gz -ref /usr/share/fsl/5.0/data/standard/MNI152_T1_1mm_brain.nii.gz  -omat brain001toMNI.mat -out brain001inMNI.nii.gz 
 
-fsl5.0-flirt -in Cerebellum-MNIfnirt-maxprob-thr25.nii -ref brainOrig.nii.gz -applyxfm -init MNItoBrain.mat -out cbAtlasInBrainSpace.nii.gz -interp nearestneighbour
+```
+### Determine inverse Matrix for Transposing MNI Space to Specific brainOrig Space
+
+```
+convert_xfm -inverse brain001toMNI.mat -omat MNItoBrain001.mat 
+```
+
+### Use inverse Matrix to Transpose CB Atlas from MNI to brainOrig Space
+```
+flirt -in Cerebellum-MNIfnirt-maxprob-thr25.nii -ref brainOrig001.nii.gz -applyxfm -init MNItoBrain001.mat -out cbAtlasInBrain001Space.nii.gz -interp nearestneighbour
 
 ```
