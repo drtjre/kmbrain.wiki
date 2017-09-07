@@ -52,7 +52,7 @@ for i in $list; do
 	echo "Starting first at $now"
 	echo " "
 
-	run_first_all -b -s "L_Thal,R_Thal,L_Caud,R_Caud,L_Puta,R_Puta,L_Pall,R_Pall,L_Hipp,R_Hipp,L_Amyg,R_Amyg,L_Accu,R_Accu" \
+	run_first_all -b -s "L_Thal,R_Thal,L_Caud,R_Caud,L_Puta,R_Puta,L_Pall,R_Pall,L_Hipp,R_Hipp,L_Amyg,R_Amyg,L_Accu,R_Accu,BrStem" \
 		-i ${name}_mpr_brain -o ${name}_mpr_brain
 
 	# first segments subcortical structures (namely those after "-s") 
