@@ -77,3 +77,9 @@ fslmeants -i brainOriginal.nii.gz -m dentateMaskWarpedToBrainOrig.nii.gz
 ```
 ### Next steps (tomorrow):
 - Normalize! Consider BrStem from FSL segmentation.
+- Bram recommends CSF - search for paper
+
+### Normalize To CSF
+```
+fslmeants -i brainOriginal.nii.gz -m /TJ8/gadsamples/coU3242101_B000_dot22_mpr_brain_seg_0.nii.gz
+```
