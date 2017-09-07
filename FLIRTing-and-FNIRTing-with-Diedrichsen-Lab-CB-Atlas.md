@@ -71,7 +71,9 @@ applywarp --interp=nn --ref=brainOriginal.nii.gz --in=dentate_mask.nii.gz --warp
 ### Conclusion
 We now have a version of the CB Atlas in the same space as the Brain001's original dataset.  We can use specific labels in this transformed CB Atlas to mask Brain001 and determine the signal intensity of specific CB Anatomic structures including the Dentate Nucleus using simple image operations.
 
+### Calculate Statistics on Original Image Data in Dentate Masked ROI
+```
+fslmeants -i brainOriginal.nii.gz -m dentateMaskWarpedToBrainOrig.nii.gz
+```
 ### Next steps (tomorrow):
-- Set inverse-warping to use 'nearest-neighbor' to eliminate intermediate mask values.
-- Isolate Dentate Nucleus in CB Atlas as a 1-0 mask.
-- Multiply specific original brain data by 1-0 dentate mask to obtain image of only dentate of specific brain.
+- Normalize!
