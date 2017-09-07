@@ -7,6 +7,14 @@ Atlas is in MNI space
  ls Cerebellum-MNIfnirt-*
 Cerebellum-MNIfnirt-maxprob-thr25.nii  Cerebellum-MNIfnirt-prob.nii
 ```
+
+### Extract Dentate Nucleus subset of Atlas
+Set all voxels in atlas to zero unless labelled as Dentate (values 29 | 30).
+```
+3dcalc -a Cerebellum-MNIfnirt-maxprob-thr25.nii  -expr '(equals(a,29)+equals(a,30))' -prefix dentate_mask
+```
+
+
 ### Prepare Brain Data Set 
 For treating a set of brain data, convert DCM to NIFTY and bet (remove skull).
 
@@ -54,10 +62,10 @@ applywarp --ref=/usr/share/fsl/5.0/data/standard/MNI152_T1_2mm.nii.gz --in=brain
 invwarp -v --ref=brainOriginal.nii.gz --warp=brainWarpMNI.nii.gz --out=MNIwarpBrain.nii.gz
 
 ```
-### Apply Inverse Transform to CB Atlas 
+### Apply Inverse Transform to Dentate Atlas 
 
 ```
-applywarp --ref=brainOriginal.nii.gz --in=Cerebellum-MNIfnirt-prob.nii --warp=MNIwarpToBrain.nii.gz --out=cbAtlasProbWarped
+applywarp --interp=nn --ref=brainOriginal.nii.gz --in=dentate_mask.nii.gz --warp=MNIwarpToBrain.nii.gz --out=dentateMaskForBrain001
 ```
 
 ### Conclusion
