@@ -76,4 +76,4 @@ We now have a version of the CB Atlas in the same space as the Brain001's origin
 fslmeants -i brainOriginal.nii.gz -m dentateMaskWarpedToBrainOrig.nii.gz
 ```
 ### Next steps (tomorrow):
-- Normalize!
+- Normalize! Consider BrStem from FSL segmentation.
