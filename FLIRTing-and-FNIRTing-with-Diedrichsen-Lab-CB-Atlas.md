@@ -11,7 +11,7 @@ Cerebellum-MNIfnirt-maxprob-thr25.nii  Cerebellum-MNIfnirt-prob.nii
 ### Extract Dentate Nucleus subset of Atlas
 Set all voxels in atlas to zero unless labelled as Dentate (values 29 | 30).
 ```
-3dcalc -a Cerebellum-MNIfnirt-maxprob-thr25.nii  -expr '(equals(a,29)+equals(a,30))' -prefix dentate_mask
+3dcalc -a Cerebellum-MNIfnirt-maxprob-thr25.nii  -expr '(equals(a,29)+equals(a,30))' -prefix dentate_mask.nii.gz
 ```
 
 
