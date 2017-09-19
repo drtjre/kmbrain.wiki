@@ -1,0 +1,15 @@
+### Patients with significant MultiHance (Multi) Exposure:
+
+* U3348426
+kmDivided/KM2968/U3348426_B000.nii.gz
+kmDivided/KM2512/U3348426_B016_DMDMDMMDDDDDDDMD.nii.gz
+
+* U3369678
+kmDivided/KM0687/U3369678_B000.nii.gz
+kmDivided/KM1968/U3369678_B006_MMMDMD.nii.gz
+
+* U2260740
+kmDivided/KM0635/U2260740_B000.nii.gz
+kmDivided/KM1625/U2260740_B023_DMDDDDDDMDDMDDDDDDDDDMM.nii.gz
+
+
