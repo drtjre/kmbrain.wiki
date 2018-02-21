@@ -1,6 +1,10 @@
+## Matlab MRI Histogram Normalization
+
 ### Reference
 
 Nyul et al. 2000 "On standardizing the MR image intensity scale"; Magn Reson Med. 1999 ;42(6):1072-81.
+
+### Abstract:
 
 
 ### Obtaining Histogram Normalization Routine
