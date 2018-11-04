@@ -65,6 +65,8 @@ else :
 Example of usage:
 
 ```
+cd ....rethomas/kmbrain/data
+
 python niiBStemLessCSFstats.py ./brain/U2051768_B001_D_brain.nii.gz  ./masks/U2051768_B001_D_brstem.nii.gz ./masks/U2051768_B001_D_CSF.nii.gz > ./qnt/U2051768_B001_D_BrStemLessCSF.mms.csv
 
 python niiBStemLessCSFstats.py ./brain/U2051768_B001_D_brain.norm.nii.gz  ./masks/U2051768_B001_D_brstem.nii.gz ./masks/U2051768_B001_D_CSF.nii.gz > ./qnt/U2051768_B001_D_BrStemLessCSF.norm.mms.csv
