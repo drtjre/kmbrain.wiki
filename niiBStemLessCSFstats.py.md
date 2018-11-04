@@ -60,7 +60,14 @@ else :
   # output modified brain data - only that in position of bstem minus csf
   if (len(outPath)>0) : nib.save(brainImg,outPath)
 
+```
 
+Example of usage:
+
+```
+python niiBStemLessCSFstats.py ./brain/U2051768_B001_D_brain.nii.gz  ./masks/U2051768_B001_D_brstem.nii.gz ./masks/U2051768_B001_D_CSF.nii.gz > ./qnt/U2051768_B001_D_BrStemLessCSF.mms.csv
+
+python niiBStemLessCSFstats.py ./brain/U2051768_B001_D_brain.norm.nii.gz  ./masks/U2051768_B001_D_brstem.nii.gz ./masks/U2051768_B001_D_CSF.nii.gz > ./qnt/U2051768_B001_D_BrStemLessCSF.norm.mms.csv
 
 
 ```
