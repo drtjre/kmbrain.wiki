@@ -1,29 +1,12 @@
 ```
-rethom/kmbrain/data/brain/U2051768_B001_D_brain.norm.nii.gz
-rethom/kmbrain/data/brain/U2051768_B001_D_brain.nii.gz
-rethom/kmbrain/data/qntold/U2051768_B001_D_CSFmean.norm.csv
-rethom/kmbrain/data/qntold/U2051768_B001_D_BrStemMean.norm.csv
-rethom/kmbrain/data/qntold/U2051768_B001_D_CSFmean.csv
-rethom/kmbrain/data/qntold/U2051768_B001_D_BrStemMean.csv
-rethom/kmbrain/data/qntFound/U2051768_B001_D_CSFmean.norm.csv
-rethom/kmbrain/data/qntFound/U2051768_B001_D_BrStemMean.norm.csv
-rethom/kmbrain/data/qntFound/U2051768_B001_D_CSFmean.csv
-rethom/kmbrain/data/qntFound/U2051768_B001_D_BrStemMean.csv
-rethom/kmbrain/data/masks/U2051768_B001_D_CSF.nii.gz
-rethom/kmbrain/data/masks/U2051768_B001_D_brstem.nii.gz
-rethom/kmbrain/data/qnt/U2051768_B001_D_CSFmean.mms.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_BrStemMean.mms.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_CSFmean.norm.mms.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_BrStemMean.norm.med.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_BrStemMean.sd.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_BrStemMean.norm.sd.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_CSFmean.norm.med.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_CSFmean.norm.sd.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_BrStemMean.norm.mms.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_CSFmean.sd.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_BrStemMean.med.csv
-rethom/kmbrain/data/qnt/U2051768_B001_D_CSFmean.med.csv
-rethom/kmbrain/data/masksOld/U2051768_B001_D_brstem.nii.gz
-rethom/kmbrain/data/masksOld/U2051768_B001_D_CSF.nii.gz
+rethom/kmbrain/data/brain/U2051768_B001_D_brain.norm.nii.gz  - normalized skull-stripped data
+rethom/kmbrain/data/brain/U2051768_B001_D_brain.nii.gz       - skull-stripped data (bone and extra-cranial items removed)
 
+rethom/kmbrain/data/masks/U2051768_B001_D_CSF.nii.gz          - mask: 1 where CSF, else 0
+rethom/kmbrain/data/masks/U2051768_B001_D_brstem.nii.gz         - brainstem mask
+rethom/kmbrain/data/qnt/U2051768_B001_D_CSFmean.mms.csv           - mean, median, sd values of intensity for CSF
+rethom/kmbrain/data/qnt/U2051768_B001_D_BrStemMean.mms.csv         - mean, median, sd values of intensity for brain stem
+rethom/kmbrain/data/qnt/U2051768_B001_D_CSFmean.norm.mms.csv         - mean, median, sd values of intensity for normalized CSF
+
+rethom/kmbrain/data/qnt/U2051768_B001_D_BrStemMean.norm.mms.csv  - mean, median, sd values of intensity for normalized Brainstem
 ```
